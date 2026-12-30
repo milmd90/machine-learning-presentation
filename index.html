@@ -1,1 +1,87 @@
-Placeholder
+INTRO TO MACHINE LEARNING
+
+WHAT IS MACHINE LEARNING?
+
+“The ability for computers to learn without being explicitly programmed”
+“What’s wrong with explicitly programming?” - some programmer
+
+TYPES OF MACHINE LEARNING
+
+Supervised Learning - The training data has explicit examples of correct output
+Reinforcement Learning - Some output is measured how good or bad
+Unsupervised Learning - Spontaneously finding patterns
+
+Unknown target function
+f: x -> y
+
+Training examples
+(x1, y1), (x2, y2), etc...
+
+Hypothesis Set
+H
+
+Learning Algorithm 
+A
+
+Final hypothesis 
+g approximates f
+
+LET’S TALK CLASSIFICATION
+Perceptron (Simple)
+Logistic Regression (Still pretty simple)
+
+
+EXAMPLE: PERCEPTRON
+
+
+
+EXAMPLE: LOGISTIC REGRESSION
+Guaranteed to converge for both separable and non-separable data
+Algorithm uses probability of correct classification
+Uses linear boundary and minimizes cost function
+
+Lets invent a cost function
+
+For any vector of weights w, we can calculate the cost function J.  The cost function is the metric for how well the line classifies the entire data set.
+Minimize cost function using gradient descent
+
+
+
+Introduce model comprexity trade offs
+
+Solution
+Necessary:
+Hypothesis set
+Optional:
+Regularization
+Support vectors
+Other stuff…
+
+
+What was the hypothesis set for the perceptron model?
+What about the logistic regression model?
+Why is this helpful?
+
+Data Shattering
+
+
+VC DIMENSION: THE SHORT & LONG OF IT
+
+Short: 
+VC dimension is a metric for model complexity
+
+Long:
+If you can find a set of n points, so that it can be shattered by the classifier (i.e. classify all possible 2^n labelings correctly) and you cannot find any set of n+1 points that can be shattered (i.e. for any set of n+1 points there is at least one labeling order so that the classifier can not separate all points correctly), then the VC dimension is n.
+
+
+GENERALIZATION
+Generalization error vs in sample error
+Bias and Variance
+
+
+SIMPLE VS COMPLEX MODEL
+
+
+Regularization 
+
+Support Vectors
