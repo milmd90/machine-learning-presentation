@@ -25,9 +25,9 @@ After completing Caltech's *Learning from Data* course, I presented these concep
 
 ## Credit
 
-The concepts and some graphics used in this presentation come from **[Learning From Data](https://work.caltech.edu/telecourse)**, the Caltech online course and its associated textbook.
+The concepts discussed in this presentation come from **[Learning From Data](https://work.caltech.edu/telecourse)**, the Caltech online course and its associated textbook.
 
-> The course and textbook are highly recommended for anyone interested in exploring data science and machine learning.
+I highly recommend both the course and textbook for anyone interested in exploring data science and machine learning.
 
 ## Original slides
 
