@@ -96,10 +96,10 @@
     </div>
   </section>
 
-  <section class="classification" id="classification">
+  <section class="classification" id="perceptron">
     <div class="section-head reveal">
-      <div class="eyebrow">Supervised learning</div>
-      <h2>Let's talk classification.</h2>
+      <div class="eyebrow">Classification</div>
+      <h2>Perceptron</h2>
     </div>
     <div class="model-grid">
       <article class="model-card perceptron reveal">
@@ -117,6 +117,43 @@
           <div class="perceptron-plot-line"></div>
         </div>
       </article>
+    </div>
+  </section>
+
+  <section class="model-detail perceptron-detail" id="perceptron-cont">
+    <div class="section-head reveal">
+      <div class="eyebrow">Linear classification / the perceptron</div>
+      <h2>A boundary learned by correcting mistakes.</h2>
+      <p>A perceptron scores each example with a weighted sum of its features, then uses the sign of that score to choose one of two classes.</p>
+    </div>
+    <div class="detail-grid">
+      <article class="detail-card reveal">
+        <span class="detail-label">01 / DECISION RULE</span>
+        <h3>Score the example</h3>
+        <div class="equation">z = w · x + b</div>
+        <div class="equation">g(x) = sign(z)</div>
+        <p>The weights <em>w</em> and bias <em>b</em> define a straight decision boundary at <em>z = 0</em>. The sign of the score determines the predicted class.</p>
+      </article>
+      <article class="detail-card reveal">
+        <span class="detail-label">02 / LEARNING RULE</span>
+        <h3>Update on mistakes</h3>
+        <p>For a misclassified training example with label <em>y ∈ {−1, +1}</em>, move the weights toward the correct class:</p>
+        <div class="equation-stack">
+          <span>w ← w + η y x</span>
+          <span>b ← b + η y</span>
+        </div>
+        <p>The learning rate <em>η</em> controls the update size. If the classes cannot be separated by a line, the perceptron may not converge to a zero-error boundary.</p>
+      </article>
+    </div>
+  </section>
+
+
+<section class="classification" id="regression">
+    <div class="section-head reveal">
+      <div class="eyebrow">Classification</div>
+      <h2>Regression</h2>
+    </div>
+    <div class="model-grid">
       <article class="model-card logistic reveal">
         <h3>Logistic regression</h3>
         <p>Models the probability of a correct class, then draws a linear decision boundary.</p>
@@ -135,6 +172,35 @@
           <span class="dot coral" style="left:76%;top:72%"></span>
           <div class="regression-plot-line"></div>
         </div>
+      </article>
+    </div>
+  </section>
+
+
+
+      
+
+  <section class="model-detail logistic-detail" id="logistic-regression">
+    <div class="section-head reveal">
+      <div class="eyebrow">Probabilistic classification / logistic regression</div>
+      <h2>A linear score turned into a probability.</h2>
+      <p>Logistic regression uses a linear score like the perceptron, then passes it through a smooth function to estimate the probability of a class.</p>
+    </div>
+    <div class="detail-grid">
+      <article class="detail-card reveal">
+        <span class="detail-label">01 / PROBABILITY</span>
+        <h3>Map the score through a sigmoid</h3>
+        <div class="equation">z = w · x + b</div>
+        <div class="equation">P(y = 1 | x) = σ(z)</div>
+        <div class="equation">σ(z) = 1 / (1 + e<sup>−z</sup>)</div>
+        <p>The sigmoid maps any score to a value between 0 and 1, which can be read as the model's estimated probability for class 1.</p>
+      </article>
+      <article class="detail-card reveal">
+        <span class="detail-label">02 / TRAINING + DECISION</span>
+        <h3>Fit probabilities, then choose a threshold</h3>
+        <p>Training adjusts the weights to minimize binary cross-entropy across labeled examples:</p>
+        <div class="equation">ℓ(y, p) = −[y log(p) + (1 − y) log(1 − p)]</div>
+        <p>For a 0.5 threshold, predict class 1 when <em>p ≥ 0.5</em>, and class 0 otherwise. The threshold can be changed to suit the task.</p>
       </article>
     </div>
   </section>
