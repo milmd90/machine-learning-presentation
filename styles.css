@@ -93,6 +93,7 @@
     .intro { background: var(--paper); }
     .split { display: grid; grid-template-columns: .85fr 1.15fr; gap: 6vw; align-items: center; }
     .big-heading { margin: 0; font-size: clamp(48px, 6vw, 82px); }
+    .subheader {margin-top: 20px;}
     .quote {
       position: relative;
       margin: 0;
@@ -180,13 +181,13 @@
     .perceptron-plot-line { position: absolute; width: 280px; height: 3px; left: 18%; top: 48%; background: var(--ink); transform: rotate(40deg); transform-origin: center; }
     .regression-plot-line { position: absolute; width: 200px; height: 3px; left: 28%; top: 48%; background: var(--ink); transform: rotate(60deg); transform-origin: center; }
     .cost { background: #edf1ea; padding-top: 72px; }
-    .cost-layout { display: grid; grid-template-columns: .72fr 1.28fr; gap: 7vw; align-items: center; }
+    .cost-layout { display: grid; grid-template-columns: .72fr 1.28fr; gap: 7vw; }
     .cost-steps { display: grid; gap: 12px; }
     .cost-step { display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 14px; padding: 16px; border-bottom: 1px solid var(--line); }
     .cost-step span { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: white; font-size: 12px; font-weight: 900; }
-    .cost-chart { position: relative; height: 430px; }
-    .cost-curve { position: absolute; width: 72%; height: 320px; left: 14%; bottom: 22px; border: 5px solid var(--coral); border-top: 0; border-radius: 0 0 50% 50%; transform: rotate(0deg); }
-    .cost-point { position: absolute; width: 18px; height: 18px; left: 48%; bottom: 57px; border: 4px solid white; border-radius: 50%; background: var(--ink); box-shadow: 0 4px 12px rgba(16,36,62,.25); }
+    .cost-chart { position: relative; height: 300px; }
+    .cost-curve { position: absolute; width: 72%; height: 220px; left: 14%; bottom: 16px; border: 5px solid var(--coral); border-top: 0; border-radius: 0 0 50% 50%; transform: rotate(0deg); }
+    .cost-point { position: absolute; width: 18px; height: 18px; left: 48%; bottom: 40px; border: 4px solid white; border-radius: 50%; background: var(--ink); box-shadow: 0 4px 12px rgba(16,36,62,.25); }
     .complexity { background: var(--paper); }
     .balance { display: grid; grid-template-columns: 1fr 1fr; align-items: end; margin-top: 42px; }
     .balance-card { min-height: 430px; padding: 42px; }
