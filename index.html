@@ -1,87 +1,457 @@
-INTRO TO MACHINE LEARNING
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introduction to Machine Learning</title>
+  <style>
+    :root {
+      --ink: #10243e;
+      --navy: #07182e;
+      --blue: #5d82ca;
+      --coral: #ef8e78;
+      --cream: #f7f4eb;
+      --paper: #fffdf7;
+      --mint: #92bcae;
+      --yellow: #eccd73;
+      --line: rgba(16, 36, 62, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.05; letter-spacing: -.035em; }
+    a { color: inherit; }
+    .nav {
+      position: fixed;
+      z-index: 20;
+      inset: 18px 22px auto 22px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px 0 20px;
+      border: 1px solid rgba(255,255,255,.5);
+      border-radius: 999px;
+      color: white;
+      background: rgba(7,24,46,.88);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 35px rgba(7,24,46,.16);
+    }
+    .brand { font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .brand b { color: var(--coral); }
+    .nav-links { display: flex; gap: 4px; }
+    .nav-links a {
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      opacity: .75;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,.1); opacity: 1; }
+    section { min-height: 760px; padding: 112px 7vw 80px; overflow: hidden; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 22px;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow:before { content: ""; width: 28px; height: 2px; background: currentColor; }
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      color: white;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(93,130,202,.24), transparent 24rem),
+        linear-gradient(135deg, #07182e 0%, #10243e 72%, #183459 100%);
+    }
+    .hero h1 { max-width: 800px; margin-bottom: 28px; font-size: clamp(60px, 8vw, 118px); }
+    .hero h1 span { display: block; color: var(--coral); }
+    .hero-lede { max-width: 620px; color: rgba(255,255,255,.72); font-size: clamp(18px, 2vw, 24px); }
+    .hero-mark { position: relative; width: min(42vw, 520px); aspect-ratio: 1; justify-self: end; }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      box-shadow: 0 24px 70px rgba(0,0,0,.22);
+      animation: float 5s ease-in-out infinite;
+    }
+    .orb.one { width: 58%; height: 58%; left: 0; top: 18%; color: white; background: var(--blue); }
+    .orb.two { width: 42%; height: 42%; right: 2%; top: 0; color: var(--ink); background: var(--yellow); animation-delay: -1.5s; }
+    .orb.three { width: 34%; height: 34%; right: 8%; bottom: 3%; color: white; background: var(--coral); animation-delay: -3s; }
+    .orb-inner { width: 54%; height: 54%; border: 1px solid rgba(255,255,255,.48); border-radius: 50%; }
+    @keyframes float { 50% { transform: translateY(-12px) rotate(2deg); } }
+    .intro { background: var(--paper); }
+    .split { display: grid; grid-template-columns: .85fr 1.15fr; gap: 6vw; align-items: center; }
+    .big-heading { margin: 0; font-size: clamp(48px, 6vw, 82px); }
+    .quote {
+      position: relative;
+      margin: 0;
+      padding: 38px 42px 34px;
+      border-left: 6px solid var(--coral);
+      color: var(--ink);
+      background: #f2eee2;
+      font-family: Georgia, serif;
+      font-size: clamp(24px, 3vw, 42px);
+      line-height: 1.25;
+    }
+    .quote cite { display: block; margin-top: 18px; font-family: Inter, sans-serif; font-size: 12px; font-style: normal; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; opacity: .55; }
+    .types { background: #dce6dc; }
+    .section-head { max-width: 760px; margin-bottom: 48px; }
+    .section-head h2 { font-size: clamp(48px, 6vw, 78px); }
+    .type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .type-card {
+      min-height: 360px;
+      padding: 34px;
+      border: 1px solid rgba(16,36,62,.1);
+      border-radius: 24px;
+      background: rgba(255,255,255,.72);
+      transition: transform .25s ease, background .25s ease;
+    }
+    .type-card:hover { transform: translateY(-8px); background: white; }
+    .type-number { display: block; margin-bottom: 58px; color: var(--blue); font-size: 13px; font-weight: 900; }
+    .type-card h3 { font-size: 36px; }
+    .type-card p { max-width: 330px; color: #506174; }
+    .learning-flow { background: var(--navy); color: white; }
+    .learning-flow .eyebrow { color: var(--yellow); }
+    .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; align-items: stretch; margin-top: 46px; }
+    .flow-node {
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 18px;
+      background: rgba(255,255,255,.045);
+    }
+    .flow-node strong { color: var(--yellow); font-size: 13px; }
+    .flow-node h3 { margin: auto 0 0; font-size: 21px; }
+    .flow-arrow { display: grid; place-items: center; color: var(--coral); font-size: 28px; }
+    .classification { background: var(--paper); }
+    .model-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 38px; }
+    .model-card { min-height: 470px; padding: 32px; border-radius: 26px; }
+    .model-card.perceptron { background: #e8edf7; }
+    .model-card.logistic { background: #f5dfd7; }
+    .model-card h3 { font-size: 38px; }
+    .model-card p { max-width: 520px; }
+    .plot {
+      position: relative;
+      height: 220px;
+      margin: 26px 0 8px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background:
+        linear-gradient(rgba(16,36,62,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16,36,62,.06) 1px, transparent 1px),
+        rgba(255,255,255,.55);
+      background-size: 32px 32px;
+    }
+    .dot { position: absolute; width: 13px; height: 13px; border-radius: 50%; box-shadow: 0 2px 7px rgba(16,36,62,.18); }
+    .dot.blue { background: var(--blue); }
+    .dot.coral { background: var(--coral); }
+    .plot-line { position: absolute; width: 280px; height: 3px; left: 18%; top: 48%; background: var(--ink); transform: rotate(-24deg); transform-origin: center; }
+    .curve { position: absolute; width: 70%; height: 170px; left: 14%; top: 23px; border-right: 5px solid var(--coral); border-radius: 0 100% 100% 0; transform: rotate(-8deg); }
+    .cost { background: #edf1ea; }
+    .cost-layout { display: grid; grid-template-columns: .72fr 1.28fr; gap: 7vw; align-items: center; }
+    .cost-steps { display: grid; gap: 12px; }
+    .cost-step { display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 14px; padding: 16px; border-bottom: 1px solid var(--line); }
+    .cost-step span { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: white; font-size: 12px; font-weight: 900; }
+    .cost-chart { position: relative; height: 430px; }
+    .cost-curve { position: absolute; width: 72%; height: 320px; left: 14%; bottom: 22px; border: 5px solid var(--coral); border-top: 0; border-radius: 0 0 50% 50%; transform: rotate(0deg); }
+    .cost-point { position: absolute; width: 18px; height: 18px; left: 48%; bottom: 57px; border: 4px solid white; border-radius: 50%; background: var(--ink); box-shadow: 0 4px 12px rgba(16,36,62,.25); }
+    .complexity { background: var(--paper); }
+    .balance { display: grid; grid-template-columns: 1fr 1fr; align-items: end; margin-top: 42px; }
+    .balance-card { min-height: 430px; padding: 42px; }
+    .balance-card.simple { border-radius: 28px 0 0 28px; background: #dfe7dc; }
+    .balance-card.complex { border-radius: 0 28px 28px 0; background: #f1ded6; }
+    .balance-card h3 { font-size: 44px; }
+    .mini-bars { height: 170px; display: flex; align-items: end; gap: 10px; margin-top: 38px; }
+    .mini-bars i { flex: 1; border-radius: 8px 8px 2px 2px; background: var(--blue); }
+    .complex .mini-bars i:nth-child(odd) { background: var(--coral); }
+    .vc { color: white; background: var(--blue); }
+    .vc-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 7vw; align-items: center; }
+    .vc-layout .eyebrow { color: #ffe39a; }
+    .vc h2 { font-size: clamp(52px, 7vw, 92px); }
+    .definition { padding: 38px; border: 1px solid rgba(255,255,255,.24); border-radius: 24px; background: rgba(7,24,46,.16); }
+    .definition strong { display: block; margin-bottom: 18px; color: #ffe39a; font-size: 13px; text-transform: uppercase; letter-spacing: .12em; }
+    .shatter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+    .shatter div { aspect-ratio: 1; display: grid; place-items: center; border-radius: 16px; background: rgba(255,255,255,.13); font-size: 28px; font-weight: 900; }
+    .generalization { background: #f0eee7; }
+    .metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 40px; }
+    .metric { min-height: 280px; padding: 34px; border: 1px solid var(--line); border-radius: 24px; background: var(--paper); }
+    .metric h3 { font-size: 32px; }
+    .metric .formula { display: block; margin: 28px 0 16px; color: var(--blue); font-family: Georgia, serif; font-size: 30px; }
+    .solutions { color: white; background: var(--ink); }
+    .solution-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .solution { position: relative; min-height: 330px; padding: 30px; border: 1px solid rgba(255,255,255,.13); border-radius: 22px; }
+    .solution:nth-child(2) { background: var(--coral); color: var(--ink); }
+    .solution:nth-child(3) { background: var(--yellow); color: var(--ink); }
+    .solution-number { font-size: 12px; font-weight: 900; letter-spacing: .12em; opacity: .7; }
+    .solution h3 { margin-top: 92px; font-size: 36px; }
+    footer { min-height: 420px; display: grid; place-items: center; text-align: center; color: white; background: var(--navy); }
+    footer h2 { max-width: 900px; margin: 0 auto 28px; font-size: clamp(54px, 8vw, 100px); }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (max-width: 900px) {
+      .nav { inset: 10px 12px auto; }
+      .nav-links a { display: none; }
+      section { min-height: auto; padding: 96px 24px 64px; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-mark { position: absolute; width: 280px; right: -70px; bottom: -40px; opacity: .4; }
+      .split, .cost-layout, .vc-layout { grid-template-columns: 1fr; }
+      .type-grid, .model-grid, .metric-grid, .solution-grid { grid-template-columns: 1fr; }
+      .type-card { min-height: 260px; }
+      .type-number { margin-bottom: 34px; }
+      .flow { grid-template-columns: 1fr; }
+      .flow-arrow { height: 28px; transform: rotate(90deg); }
+      .flow-node { min-height: 150px; }
+      .balance { grid-template-columns: 1fr; }
+      .balance-card.simple { border-radius: 28px 28px 0 0; }
+      .balance-card.complex { border-radius: 0 0 28px 28px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="brand">ML <b>/</b> 101</div>
+    <div class="nav-links">
+      <a href="#intro">Intro</a>
+      <a href="#types">Types</a>
+      <a href="#classification">Models</a>
+      <a href="#complexity">Complexity</a>
+      <a href="#generalization">Generalization</a>
+    </div>
+  </nav>
 
-WHAT IS MACHINE LEARNING?
+  <section class="hero">
+    <div class="reveal">
+      <div class="eyebrow" style="color:#aebfe0">A visual introduction</div>
+      <h1>Machine <span>Learning</span></h1>
+      <p class="hero-lede">Finding patterns in examples, then using those patterns to make decisions about the unknown.</p>
+    </div>
+    <div class="hero-mark" aria-hidden="true">
+      <div class="orb one"><div class="orb-inner"></div></div>
+      <div class="orb two">x</div>
+      <div class="orb three">y</div>
+    </div>
+  </section>
 
-“The ability for computers to learn without being explicitly programmed”
-“What’s wrong with explicitly programming?” - some programmer
+  <section class="intro" id="intro">
+    <div class="split">
+      <div class="reveal">
+        <div class="eyebrow">What is it?</div>
+        <h2 class="big-heading">Learning without explicit programming.</h2>
+      </div>
+      <blockquote class="quote reveal">
+        “The ability for computers to learn without being explicitly programmed.”
+        <cite>Arthur Samuel, 1959</cite>
+      </blockquote>
+    </div>
+  </section>
 
-TYPES OF MACHINE LEARNING
+  <section class="types" id="types">
+    <div class="section-head reveal">
+      <div class="eyebrow">Three broad approaches</div>
+      <h2>Types of machine learning</h2>
+    </div>
+    <div class="type-grid">
+      <article class="type-card reveal">
+        <span class="type-number">01 /</span>
+        <h3>Supervised</h3>
+        <p>Training data includes explicit examples of the correct output. The system learns a mapping from inputs to answers.</p>
+      </article>
+      <article class="type-card reveal">
+        <span class="type-number">02 /</span>
+        <h3>Reinforcement</h3>
+        <p>An agent learns through trial and feedback, using rewards or penalties to improve future actions.</p>
+      </article>
+      <article class="type-card reveal">
+        <span class="type-number">03 /</span>
+        <h3>Unsupervised</h3>
+        <p>The data has no answer key. The system discovers structure, groups, or patterns on its own.</p>
+      </article>
+    </div>
+  </section>
 
-Supervised Learning - The training data has explicit examples of correct output
-Reinforcement Learning - Some output is measured how good or bad
-Unsupervised Learning - Spontaneously finding patterns
+  <section class="learning-flow">
+    <div class="reveal">
+      <div class="eyebrow">The learning problem</div>
+      <h2 class="big-heading" style="max-width:800px">From hidden truth to an approximating rule.</h2>
+    </div>
+    <div class="flow">
+      <div class="flow-node reveal"><strong>UNKNOWN</strong><h3>Target function<br><em>f: x → y</em></h3></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node reveal"><strong>DATA</strong><h3>Examples<br>(x₁, y₁), (x₂, y₂)…</h3></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node reveal"><strong>MODEL</strong><h3>Hypothesis set <em>H</em><br>+ algorithm <em>A</em></h3></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node reveal"><strong>RESULT</strong><h3>Final hypothesis<br><em>g ≈ f</em></h3></div>
+    </div>
+  </section>
 
-Unknown target function
-f: x -> y
+  <section class="classification" id="classification">
+    <div class="section-head reveal">
+      <div class="eyebrow">Supervised learning</div>
+      <h2>Let’s talk classification.</h2>
+    </div>
+    <div class="model-grid">
+      <article class="model-card perceptron reveal">
+        <h3>Perceptron</h3>
+        <p>A simple linear classifier that separates examples with a straight boundary.</p>
+        <div class="plot">
+          <span class="dot blue" style="left:18%;top:62%"></span>
+          <span class="dot blue" style="left:28%;top:72%"></span>
+          <span class="dot blue" style="left:35%;top:52%"></span>
+          <span class="dot blue" style="left:12%;top:78%"></span>
+          <span class="dot coral" style="left:58%;top:34%"></span>
+          <span class="dot coral" style="left:72%;top:24%"></span>
+          <span class="dot coral" style="left:82%;top:42%"></span>
+          <span class="dot coral" style="left:68%;top:12%"></span>
+          <div class="plot-line"></div>
+        </div>
+      </article>
+      <article class="model-card logistic reveal">
+        <h3>Logistic regression</h3>
+        <p>Models the probability of a correct class, then draws a linear decision boundary.</p>
+        <div class="plot">
+          <div class="curve"></div>
+          <span class="dot blue" style="left:20%;top:68%"></span>
+          <span class="dot blue" style="left:32%;top:55%"></span>
+          <span class="dot coral" style="left:66%;top:32%"></span>
+          <span class="dot coral" style="left:78%;top:20%"></span>
+        </div>
+      </article>
+    </div>
+  </section>
 
-Training examples
-(x1, y1), (x2, y2), etc...
+  <section class="cost">
+    <div class="cost-layout">
+      <div class="reveal">
+        <div class="eyebrow">Optimization</div>
+        <h2 class="big-heading">Invent a cost. Then minimize it.</h2>
+        <p>For any weight vector <em>w</em>, a cost function <em>J(w)</em> measures how badly the model fits the entire dataset.</p>
+      </div>
+      <div class="reveal">
+        <div class="cost-chart" aria-label="Illustration of gradient descent minimizing cost">
+          <div class="cost-curve"></div>
+          <div class="cost-point"></div>
+        </div>
+        <div class="cost-steps">
+          <div class="cost-step"><span>1</span><b>Choose a hypothesis</b></div>
+          <div class="cost-step"><span>2</span><b>Calculate the cost</b></div>
+          <div class="cost-step"><span>3</span><b>Move in the steepest downhill direction</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-Hypothesis Set
-H
+  <section class="complexity" id="complexity">
+    <div class="section-head reveal">
+      <div class="eyebrow">Model complexity</div>
+      <h2>Simple may underfit. Complex may overfit.</h2>
+    </div>
+    <div class="balance">
+      <article class="balance-card simple reveal">
+        <h3>Too simple</h3>
+        <p>Few patterns can be represented. The model misses useful structure in the data.</p>
+        <div class="mini-bars"><i style="height:45%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:50%"></i><i style="height:46%"></i></div>
+      </article>
+      <article class="balance-card complex reveal">
+        <h3>Too complex</h3>
+        <p>The model memorizes noise and can become unreliable on examples it has never seen.</p>
+        <div class="mini-bars"><i style="height:38%"></i><i style="height:82%"></i><i style="height:55%"></i><i style="height:92%"></i><i style="height:48%"></i></div>
+      </article>
+    </div>
+  </section>
 
-Learning Algorithm 
-A
+  <section class="vc">
+    <div class="vc-layout">
+      <div class="reveal">
+        <div class="eyebrow">VC dimension</div>
+        <h2>A measure of model complexity.</h2>
+      </div>
+      <div class="definition reveal">
+        <strong>The short version</strong>
+        <p>If a classifier can label every possible arrangement of <em>n</em> points, but cannot do so for every arrangement of <em>n + 1</em> points, its VC dimension is <em>n</em>.</p>
+        <div class="shatter" aria-label="Every possible labeling of a set of points">
+          <div>●</div><div>●</div><div>◉</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-Final hypothesis 
-g approximates f
+  <section class="generalization" id="generalization">
+    <div class="section-head reveal">
+      <div class="eyebrow">Generalization</div>
+      <h2>How will the model perform beyond the training set?</h2>
+    </div>
+    <div class="metric-grid">
+      <article class="metric reveal">
+        <h3>In-sample error</h3>
+        <span class="formula">E<sub>in</sub></span>
+        <p>How well the hypothesis fits the examples used to train it.</p>
+      </article>
+      <article class="metric reveal">
+        <h3>Generalization error</h3>
+        <span class="formula">E<sub>out</sub></span>
+        <p>How well the hypothesis performs on new, unseen data from the real problem.</p>
+      </article>
+    </div>
+  </section>
 
-LET’S TALK CLASSIFICATION
-Perceptron (Simple)
-Logistic Regression (Still pretty simple)
+  <section class="solutions">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="color:var(--yellow)">Control the complexity</div>
+      <h2>Three useful tools</h2>
+    </div>
+    <div class="solution-grid">
+      <article class="solution reveal">
+        <span class="solution-number">01 / NECESSARY</span>
+        <h3>Choose the hypothesis set</h3>
+      </article>
+      <article class="solution reveal">
+        <span class="solution-number">02 / OPTIONAL</span>
+        <h3>Add regularization</h3>
+      </article>
+      <article class="solution reveal">
+        <span class="solution-number">03 / OPTIONAL</span>
+        <h3>Use support vectors</h3>
+      </article>
+    </div>
+  </section>
 
+  <footer>
+    <div class="reveal">
+      <div class="eyebrow" style="color:var(--coral)">The goal</div>
+      <h2>Learn a rule that works on data you have never seen.</h2>
+    </div>
+  </footer>
 
-EXAMPLE: PERCEPTRON
-
-
-
-EXAMPLE: LOGISTIC REGRESSION
-Guaranteed to converge for both separable and non-separable data
-Algorithm uses probability of correct classification
-Uses linear boundary and minimizes cost function
-
-Lets invent a cost function
-
-For any vector of weights w, we can calculate the cost function J.  The cost function is the metric for how well the line classifies the entire data set.
-Minimize cost function using gradient descent
-
-
-
-Introduce model comprexity trade offs
-
-Solution
-Necessary:
-Hypothesis set
-Optional:
-Regularization
-Support vectors
-Other stuff…
-
-
-What was the hypothesis set for the perceptron model?
-What about the logistic regression model?
-Why is this helpful?
-
-Data Shattering
-
-
-VC DIMENSION: THE SHORT & LONG OF IT
-
-Short: 
-VC dimension is a metric for model complexity
-
-Long:
-If you can find a set of n points, so that it can be shattered by the classifier (i.e. classify all possible 2^n labelings correctly) and you cannot find any set of n+1 points that can be shattered (i.e. for any set of n+1 points there is at least one labeling order so that the classifier can not separate all points correctly), then the VC dimension is n.
-
-
-GENERALIZATION
-Generalization error vs in sample error
-Bias and Variance
-
-
-SIMPLE VS COMPLEX MODEL
-
-
-Regularization 
-
-Support Vectors
+  <script>
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
