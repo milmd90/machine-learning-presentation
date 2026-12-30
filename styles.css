@@ -177,8 +177,8 @@
     .dot { position: absolute; width: 13px; height: 13px; border-radius: 50%; box-shadow: 0 2px 7px rgba(16,36,62,.18); }
     .dot.blue { background: var(--blue); }
     .dot.coral { background: var(--coral); }
-    .plot-line { position: absolute; width: 280px; height: 3px; left: 18%; top: 48%; background: var(--ink); transform: rotate(40deg); transform-origin: center; }
-    .curve { position: absolute; width: 70%; height: 170px; left: 14%; top: 23px; border-right: 5px solid var(--coral); border-radius: 0 100% 100% 0; transform: rotate(-8deg); }
+    .perceptron-plot-line { position: absolute; width: 280px; height: 3px; left: 18%; top: 48%; background: var(--ink); transform: rotate(40deg); transform-origin: center; }
+    .regression-plot-line { position: absolute; width: 200px; height: 3px; left: 28%; top: 48%; background: var(--ink); transform: rotate(60deg); transform-origin: center; }
     .cost { background: #edf1ea; }
     .cost-layout { display: grid; grid-template-columns: .72fr 1.28fr; gap: 7vw; align-items: center; }
     .cost-steps { display: grid; gap: 12px; }
