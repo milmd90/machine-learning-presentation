@@ -10,7 +10,7 @@
   <nav class="nav" aria-label="Main navigation">
     <div class="brand">ML <b>/</b> 101</div>
     <div class="nav-links">
-      <a href="#types">Types</a>
+      <a href="#types">Intro</a>
       <a href="#classification">Models</a>
       <a href="#complexity">Complexity</a>
       <a href="#generalization">Generalization</a>
@@ -57,6 +57,13 @@
     </div>
   </section>
 
+  <section>
+    <div class="reveal">
+      <div class="eyebrow" style="color:var(--coral)">The goal</div>
+      <h2>Learn a rule that works on data you have never seen.</h2>
+    </div>
+  </section>
+
   <section class="learning-flow">
     <div class="reveal">
       <div class="eyebrow">The learning process</div>
@@ -65,14 +72,17 @@
     <div class="flowchart" role="img" aria-label="The unknown target function produces training examples. The training data and hypothesis set flow into the algorithm, which produces the final hypothesis.">
       <div class="flow-node reveal flow-target"><strong>UNKNOWN</strong><h3>Target function<br><em>f: x → y</em></h3></div>
       <span class="flowchart-arrow target-data" aria-hidden="true">→</span>
+      
       <div class="flow-node reveal flow-data"><strong>TRAINING DATA</strong><h3>Examples / data set<br>(x₁, y₁), (x₂, y₂)…</h3></div>
       <span class="flowchart-arrow data-algorithm" aria-hidden="true">→</span>
+      
       <div class="flow-node reveal flow-algorithm"><strong>LEARNING</strong><h3>Algorithm <em>A</em></h3></div>
       <span class="flowchart-arrow algorithm-result" aria-hidden="true">→</span>
+      
       <div class="flow-node reveal flow-result"><strong>RESULT</strong><h3>Final hypothesis<br><em>g ≈ f</em></h3></div>
+      
       <div class="flow-node reveal flow-hypotheses"><strong>MODEL</strong><h3>Hypothesis set <em>H</em></h3></div>
-      <span class="flowchart-arrow hypothesis-algorithm" aria-hidden="true">↗</span>
-      <span class="flowchart-arrow mobile-merge" aria-hidden="true">↓</span>
+      <span class="flowchart-arrow hypothesis-algorithm" aria-hidden="true">→</span>
     </div>
   </section>
 
@@ -214,13 +224,6 @@
       </article>
     </div>
   </section>
-
-  <footer>
-    <div class="reveal">
-      <div class="eyebrow" style="color:var(--coral)">The goal</div>
-      <h2>Learn a rule that works on data you have never seen.</h2>
-    </div>
-  </footer>
 
   <script>
     const observer = new IntersectionObserver(entries => {
