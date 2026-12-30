@@ -146,6 +146,34 @@
     </div>
   </section>
 
+  <section class="perceptron-tradeoffs">
+    <div class="section-head reveal">
+      <div class="eyebrow">Perceptron / strengths and limitations</div>
+      <h2>Simple and fast, with a linear limit.</h2>
+      <p>The perceptron is lightweight and easy to understand, but it can only learn a straight decision boundary.</p>
+    </div>
+    <div class="tradeoff-grid">
+      <article class="tradeoff-card pros reveal">
+        <span class="detail-label">ADVANTAGES</span>
+        <h3>When it works well</h3>
+        <ul>
+          <li>Training and prediction are computationally light.</li>
+          <li>The weights give a straightforward, interpretable linear rule.</li>
+          <li>For linearly separable training data, the standard update rule converges to a separating boundary.</li>
+        </ul>
+      </article>
+      <article class="tradeoff-card cons reveal">
+        <span class="detail-label">LIMITATIONS</span>
+        <h3>Where it falls short</h3>
+        <ul>
+          <li>It cannot learn a nonlinear boundary unless the input features are transformed.</li>
+          <li>For data sets that are not linearly separable, the perceptron does not converge to a zero-error separator and may keep making updates.</li>
+          <li>It predicts a class directly rather than providing class probabilities.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
   <section class="classification" id="regression">
     <div class="model-overview">
       <div class="section-head reveal">
