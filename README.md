@@ -1,4 +1,27 @@
-After completing the Caltech online course, Learning from Data, I gave a presentation to the OrderMyGear engineering team introducing fundamental concepts in Machine Learning. The original presenation, was simply a slide show consisting of a few visuals to facilitate my explaination of the concepts. I have since converted the slides into a short post that discusses the concepts covered in the original presentation.
+# Introduction to Machine Learning
 
-Original Slides
-https://docs.google.com/presentation/d/1lFIURr08p5ZD-eYwxQV9PucNBUPcbnumWUzTyE_TtO8/edit?usp=sharing
+A visual, interactive introduction to the fundamental concepts behind machine learning.
+
+<div align="center">
+
+**[View the presentation](https://milmd90.github.io/machine-learning-presentation/)**
+
+</div>
+
+After completing Caltech's *Learning from Data* course, I presented these concepts to the OrderMyGear engineering team. What began as a slide deck has evolved into a polished, self-contained web presentation.
+
+## Topics covered
+
+- What machine learning is
+- Supervised, unsupervised, and reinforcement learning
+- Target functions and hypothesis sets
+- The perceptron and logistic regression
+- Cost functions and gradient descent
+- Model complexity and overfitting
+- VC dimension
+- Generalization, bias, and variance
+- Regularization and support vectors
+
+## Original slides
+
+The source presentation is available as a [Google Slides deck](https://docs.google.com/presentation/d/1lFIURr08p5ZD-eYwxQV9PucNBUPcbnumWUzTyE_TtO8/edit?usp=sharing).
