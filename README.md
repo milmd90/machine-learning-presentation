@@ -22,6 +22,13 @@ After completing Caltech's *Learning from Data* course, I presented these concep
 - Generalization, bias, and variance
 - Regularization and support vectors
 
+
+## Credit
+
+The concepts and some graphics used in this presentation come from **[Learning From Data](https://work.caltech.edu/telecourse)**, the Caltech online course and its associated textbook.
+
+> The course and textbook are highly recommended for anyone interested in exploring data science and machine learning.
+
 ## Original slides
 
 The source presentation is available as a [Google Slides deck](https://docs.google.com/presentation/d/1lFIURr08p5ZD-eYwxQV9PucNBUPcbnumWUzTyE_TtO8/edit?usp=sharing).
