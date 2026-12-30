@@ -10,7 +10,6 @@
   <nav class="nav" aria-label="Main navigation">
     <div class="brand">ML <b>/</b> 101</div>
     <div class="nav-links">
-      <a href="#intro">Intro</a>
       <a href="#types">Types</a>
       <a href="#classification">Models</a>
       <a href="#complexity">Complexity</a>
@@ -22,25 +21,15 @@
     <div class="reveal">
       <div class="eyebrow" style="color:#aebfe0">A visual introduction</div>
       <h1>Machine <span>Learning</span></h1>
-      <p class="hero-lede">Finding patterns in examples, then using those patterns to make decisions about the unknown.</p>
+      <blockquote class="quote reveal">
+        “The ability for computers to learn without being explicitly programmed.”
+        <cite>Arthur Samuel, 1959</cite>
+      </blockquote>
     </div>
     <div class="hero-mark" aria-hidden="true">
       <div class="orb one"><div class="orb-inner"></div></div>
       <div class="orb two">x</div>
       <div class="orb three">y</div>
-    </div>
-  </section>
-
-  <section class="intro" id="intro">
-    <div class="split">
-      <div class="reveal">
-        <div class="eyebrow">What is it?</div>
-        <h2 class="big-heading">Learning without explicit programming.</h2>
-      </div>
-      <blockquote class="quote reveal">
-        “The ability for computers to learn without being explicitly programmed.”
-        <cite>Arthur Samuel, 1959</cite>
-      </blockquote>
     </div>
   </section>
 
@@ -73,14 +62,17 @@
       <div class="eyebrow">The learning problem</div>
       <h2 class="big-heading" style="max-width:800px">From hidden truth to an approximating rule.</h2>
     </div>
-    <div class="flow">
-      <div class="flow-node reveal"><strong>UNKNOWN</strong><h3>Target function<br><em>f: x → y</em></h3></div>
-      <div class="flow-arrow">→</div>
-      <div class="flow-node reveal"><strong>DATA</strong><h3>Examples<br>(x₁, y₁), (x₂, y₂)…</h3></div>
-      <div class="flow-arrow">→</div>
-      <div class="flow-node reveal"><strong>MODEL</strong><h3>Hypothesis set <em>H</em><br>+ algorithm <em>A</em></h3></div>
-      <div class="flow-arrow">→</div>
-      <div class="flow-node reveal"><strong>RESULT</strong><h3>Final hypothesis<br><em>g ≈ f</em></h3></div>
+    <div class="flowchart" role="img" aria-label="The unknown target function produces training examples. The training data and hypothesis set flow into the algorithm, which produces the final hypothesis.">
+      <div class="flow-node reveal flow-target"><strong>UNKNOWN</strong><h3>Target function<br><em>f: x → y</em></h3></div>
+      <span class="flowchart-arrow target-data" aria-hidden="true">→</span>
+      <div class="flow-node reveal flow-data"><strong>TRAINING DATA</strong><h3>Examples / data set<br>(x₁, y₁), (x₂, y₂)…</h3></div>
+      <span class="flowchart-arrow data-algorithm" aria-hidden="true">→</span>
+      <div class="flow-node reveal flow-algorithm"><strong>LEARNING</strong><h3>Algorithm <em>A</em></h3></div>
+      <span class="flowchart-arrow algorithm-result" aria-hidden="true">→</span>
+      <div class="flow-node reveal flow-result"><strong>RESULT</strong><h3>Final hypothesis<br><em>g ≈ f</em></h3></div>
+      <div class="flow-node reveal flow-hypotheses"><strong>MODEL</strong><h3>Hypothesis set <em>H</em></h3></div>
+      <span class="flowchart-arrow hypothesis-algorithm" aria-hidden="true">↗</span>
+      <span class="flowchart-arrow mobile-merge" aria-hidden="true">↓</span>
     </div>
   </section>
 
