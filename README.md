@@ -15,7 +15,8 @@ After completing Caltech's *Learning from Data* course, I presented these concep
 - What machine learning is
 - Supervised, unsupervised, and reinforcement learning
 - Target functions and hypothesis sets
-- The perceptron and logistic regression
+- Perceptron decision and update rules, advantages, and convergence limits
+- Logistic regression, sigmoid probabilities, binary cross-entropy, and thresholds
 - Cost functions and gradient descent
 - Model complexity and overfitting
 - VC dimension
