@@ -49,7 +49,7 @@
       opacity: .75;
     }
     .nav-links a:hover { background: rgba(255,255,255,.1); opacity: 1; }
-    section { min-height: 760px; padding: 112px 7vw 80px; overflow: hidden; }
+    section { padding: 60px 7vw 60px; overflow: hidden; }
     .eyebrow {
       display: inline-flex;
       align-items: center;
@@ -156,8 +156,9 @@
     .hypothesis-algorithm { grid-area: 2 / 4; transform: rotate(-45deg);}
     .mobile-merge { display: none; }
     .classification { background: var(--paper); }
-    .model-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 38px; }
-    .model-card { min-height: 470px; padding: 32px; border-radius: 26px; }
+    .model-overview { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 6vw; align-items: center; }
+    .model-overview .section-head { margin-bottom: 0; }
+    .model-card { padding: 32px; border-radius: 26px; }
     .model-card.perceptron { background: #e8edf7; }
     .model-card.logistic { background: #f5dfd7; }
     .model-card h3 { font-size: 38px; }
@@ -176,7 +177,6 @@
     .plot {
       position: relative;
       height: 220px;
-      margin: 26px 0 8px;
       overflow: hidden;
       border: 1px solid var(--line);
       border-radius: 16px;
@@ -239,7 +239,7 @@
       .hero { grid-template-columns: 1fr; }
       .hero-mark { position: absolute; width: 280px; right: -70px; bottom: -40px; opacity: .4; }
       .split, .cost-layout, .vc-layout { grid-template-columns: 1fr; }
-      .type-grid, .model-grid, .detail-grid, .metric-grid, .solution-grid { grid-template-columns: 1fr; }
+      .type-grid, .model-overview, .detail-grid, .metric-grid, .solution-grid { grid-template-columns: 1fr; }
       .type-card { min-height: 260px; }
       .type-number { margin-bottom: 34px; }
       .flowchart {
